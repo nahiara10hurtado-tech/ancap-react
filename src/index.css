@@ -1,0 +1,399 @@
+/* ============================================================
+   AnCap Inmobiliaria · estilos globales
+   1. Capas de Tailwind
+   2. Componentes propios de la guía de estilos (botones,
+    campos, fichas, ventanas). El resto del diseño se hace
+    con clases de Tailwind en cada componente.
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tinta: #000000;
+  --gris: #5B5F5A;
+  --piedra: #F1F2EF;
+  --linea: #E2E4DF;
+  --verde: #1D5C45;
+  --verde-suave: #E4EFE9;
+  --alerta: #B3261E;
+  --alerta-suave: #FBEAE9;
+}
+
+body {
+  font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco visible para quien navega con teclado */
+:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Tipografía de marca ---------- */
+
+.display {
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+
+.precio {
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+
+/* ---------- Campos de formulario ---------- */
+
+.etiqueta {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.375rem;
+}
+
+.etiqueta .opcional {
+  font-weight: 400;
+  color: var(--gris);
+}
+
+.campo {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--linea);
+  border-radius: 0.625rem;
+  background: #ffffff;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tinta);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.campo::placeholder {
+  color: #9A9E98;
+}
+
+.campo:hover {
+  border-color: #C9CCC5;
+}
+
+.campo:focus {
+  outline: none;
+  border-color: var(--tinta);
+  box-shadow: 0 0 0 3px rgba(29, 92, 69, 0.18);
+}
+
+.campo[aria-invalid="true"] {
+  border-color: var(--alerta);
+}
+
+.campo[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.15);
+}
+
+select.campo {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235B5F5A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+}
+
+textarea.campo {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+/* Campo con botón dentro (mostrar contraseña) */
+.campo-con-boton {
+  padding-right: 3.25rem;
+}
+
+.ayuda {
+  font-size: 0.8125rem;
+  color: var(--gris);
+  margin-top: 0.375rem;
+}
+
+.error-campo {
+  font-size: 0.8125rem;
+  color: var(--alerta);
+  margin-top: 0.375rem;
+}
+
+.error-campo:empty {
+  display: none;
+}
+
+
+/* ---------- Botones ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.625rem;
+  padding: 0.75rem 1.25rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+}
+
+.btn-primario {
+  background: var(--tinta);
+  color: #ffffff;
+}
+
+.btn-primario:hover {
+  background: #2B2D2A;
+}
+
+.btn-secundario {
+  background: #ffffff;
+  color: var(--tinta);
+  border-color: var(--linea);
+}
+
+.btn-secundario:hover {
+  border-color: var(--tinta);
+}
+
+.btn-peligro {
+  background: var(--alerta);
+  color: #ffffff;
+}
+
+.btn-peligro:hover {
+  background: #8F1E18;
+}
+
+.btn-texto {
+  background: transparent;
+  color: var(--tinta);
+}
+
+.btn-texto:hover {
+  background: var(--piedra);
+}
+
+.btn-borrar {
+  background: #ffffff;
+  color: var(--alerta);
+  border-color: var(--linea);
+}
+
+.btn-borrar:hover {
+  border-color: var(--alerta);
+  background: var(--alerta-suave);
+}
+
+
+/* ---------- Selector segmentado (Comprador / Vendedor) ---------- */
+
+.segmentos {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--piedra);
+  border-radius: 0.75rem;
+}
+
+.segmentos label {
+  position: relative;
+  flex: 1;
+}
+
+.segmentos input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmentos span {
+  display: block;
+  text-align: center;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--gris);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.segmentos input:checked + span {
+  background: var(--tinta);
+  color: #ffffff;
+}
+
+.segmentos input:focus-visible + span {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Fichas de tipo de inmueble ---------- */
+
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.fichas label {
+  position: relative;
+}
+
+.fichas input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fichas span {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.fichas span:hover {
+  border-color: var(--tinta);
+}
+
+.fichas input:checked + span {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: #ffffff;
+}
+
+.fichas input:focus-visible + span {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Ventanas emergentes ---------- */
+
+dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  width: calc(100vw - 2rem);
+  max-width: 60rem;
+  max-height: calc(100vh - 2rem);
+  color: var(--tinta);
+  background: #ffffff;
+}
+
+dialog.dialogo-pequeno {
+  max-width: 28rem;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+dialog[open] {
+  animation: aparecer 0.18s ease-out;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+
+/* ---------- Respeta a quien prefiere menos movimiento ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================
+   GALERÍA DE FOTOS (ventana de detalle)
+   ========================================== */
+
+.miniatura {
+  border: 2px solid transparent;
+  opacity: .7;
+  transition: opacity .2s, border-color .2s;
+}
+
+.miniatura:hover,
+.miniatura.activa {
+  opacity: 1;
+}
+
+.miniatura.activa {
+  border-color: #1D5C45;
+}
+
+.miniatura:focus-visible {
+  outline: 2px solid #1D5C45;
+  outline-offset: 2px;
+}
+
+
+/* ==========================================
+   SUBIR FOTO (publicar)
+   ========================================== */
+
+.subir-foto {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  cursor: pointer;
+  border: 2px dashed #E2E4DF;
+  border-radius: 1rem;
+  padding: 1rem 1.125rem;
+  transition: border-color .2s, background-color .2s;
+}
+
+.subir-foto:hover,
+.subir-foto:focus-within {
+  border-color: #1D5C45;
+  background-color: #E4EFE9;
+}
