@@ -1,0 +1,28 @@
+name: Calidad
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  interfaz:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Dependencias sin vulnerabilidades
+        run: npm audit --omit=dev
+      - name: Compilación de producción
+        run: npm run build
+      - name: Tamaño del JavaScript (máximo 200 KB comprimido)
+        run: |
+          tam=$(cat dist/assets/*.js | gzip -c | wc -c)
+          echo "JavaScript comprimido: $tam bytes"
+          test "$tam" -le 204800
