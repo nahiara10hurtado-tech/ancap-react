@@ -145,8 +145,8 @@ export default function ExplorePage({ view = 'todas' }) {
       {view === 'todas' ? (
         /* PORTADA CON BUSCADOR */
         <section className="mx-auto grid max-w-7xl gap-10 px-4 pb-12 pt-10 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pt-14">
-          <div>
-            <h1 className="display text-5xl sm:text-6xl xl:text-7xl">Busca tu hogar ideal</h1>
+          <div className="min-w-0">
+            <h1 className="display text-4xl break-words sm:text-6xl xl:text-7xl">Busca tu hogar ideal</h1>
             <p className="mt-6 max-w-lg text-lg text-gris">
               Casas, apartamentos, lotes y locales publicados directamente por sus dueños en Popayán, Cali y sus alrededores.
             </p>
